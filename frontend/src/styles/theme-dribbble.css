@@ -1,0 +1,136 @@
+/* Dribbble Modern theme: applied over index.css.
+   Colours, fonts, and shapes follow the DESIGN.md spec (light, airy, one pink accent). */
+
+:root {
+  --ink: #0d0c22;
+  --ink-soft: #4b4a5a;
+  --muted: #6e6d7a;
+  --paper: #ffffff;
+  --panel: #ffffff;
+  --surface: #f8f8fb;
+  --line: #e7e7e9;
+  --line-strong: #e5e7eb;
+
+  --navy: #ea4c89;          /* accent: active states, emphasis */
+  --navy-deep: #0d0c22;     /* primary ink: main buttons */
+  --navy-soft: #fceef5;     /* hero tint */
+
+  --emerald: #12a150;
+  --emerald-soft: #e8f8ef;
+  --amber: #b7791f;
+  --amber-soft: #fff6e0;
+  --brick: #ff1c0c;
+  --brick-soft: #ffecea;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --font-display: "Mona Sans", "Inter", system-ui, sans-serif;
+  --font-body: "Mona Sans", "Inter", system-ui, sans-serif;
+  --shadow-card: none;
+}
+
+body {
+  background: var(--paper);
+  background-image: none;
+  color: var(--ink);
+}
+
+/* Headings: semibold, no letter spacing */
+h1, h2, h3, .page-title {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Buttons: pill shape, dark primary, white secondary */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  height: 36px;
+  padding: 0 18px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary {
+  background: #0d0c22;
+  border-color: #0d0c22;
+  color: #ffffff;
+  box-shadow: none;
+}
+.btn-primary:hover { background: #26253f; border-color: #26253f; }
+.btn-secondary {
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  box-shadow: none;
+}
+.btn-secondary:hover { background: var(--surface); }
+.btn-danger {
+  background: #ffffff;
+  border: 1px solid #ffc7c2;
+  color: var(--brick);
+  box-shadow: none;
+}
+
+/* Cards and panels: bordered, 8px radius, no shadow */
+.panel, .card, .shop-card, .cart-panel, .chat-box, .bento .glass-tile, .glass-tile {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.panel { border-radius: var(--radius-lg); }
+
+/* Inputs: soft surface fill, full rounding */
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid transparent;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+textarea {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid transparent;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px #fceef5;
+}
+
+/* Pills and badges */
+.pill { border-radius: 999px; font-weight: 600; }
+
+/* Banners */
+.banner-error {
+  background: var(--brick-soft);
+  border: 1px solid #ffc7c2;
+  color: #b42318;
+  border-radius: var(--radius-md);
+}
+
+/* Dashboard hero: soft pink tint instead of the dark 3D backdrop */
+.dash-hero {
+  background: var(--navy-soft) !important;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.dash-hero canvas { display: none; }
+
+/* Tables */
+.data-table th { color: var(--muted); font-weight: 600; }
+.data-table tbody tr:hover { background: var(--surface); }
+
+/* Links and small accents */
+.link-btn, .shop-link { color: var(--navy); font-weight: 600; }

@@ -1,0 +1,65 @@
+/* Motion system: click feedback, entrances, hover, loading. */
+
+/* Click feedback */
+button, .btn, .sidebar-link, .chip, .add, .shop-link, .link-btn, .auth-submit { position: relative; overflow: hidden; }
+button, .btn, .sidebar-link, .chip, .add, .auth-submit { transition: transform .15s ease, background .2s ease, box-shadow .2s ease, color .2s ease, border-color .2s ease; }
+button:active:not(:disabled), .btn:active:not(:disabled), .auth-submit:active:not(:disabled) { transform: scale(.96); }
+button.pop, .btn.pop, .auth-submit.pop { animation: popScale .38s cubic-bezier(.22,1,.36,1); }
+@keyframes popScale { 0% { transform: scale(.94); } 55% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255,255,255,.45); transform: scale(0); opacity: .7;
+  animation: rippleOut .6s ease-out forwards;
+}
+.btn-secondary .ripple, .add .ripple, .chip .ripple, .link-btn .ripple, .shop-link .ripple { background: rgba(40,84,71,.22); }
+@keyframes rippleOut { to { transform: scale(2.6); opacity: 0; } }
+
+/* Entrances: cards rise in one after another */
+.page-enter { animation: fadeSlide .45s ease both; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.stat-card, .glass-tile, .panel, .shop-card, .card, .auth-card {
+  animation: riseIn .55s cubic-bezier(.22,1,.36,1) both;
+}
+.stat-card:nth-child(2), .glass-tile:nth-child(2) { animation-delay: .06s; }
+.stat-card:nth-child(3), .glass-tile:nth-child(3) { animation-delay: .12s; }
+.stat-card:nth-child(4), .glass-tile:nth-child(4) { animation-delay: .18s; }
+.shop-card:nth-child(n) { animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+.banner-error, .pill, .live-badge, .dash-hint { animation: popIn .4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes popIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+.sidebar-link { animation: slideLeft .4s ease both; }
+.sidebar-link:nth-child(2) { animation-delay: .03s; }
+.sidebar-link:nth-child(3) { animation-delay: .06s; }
+.sidebar-link:nth-child(4) { animation-delay: .09s; }
+.sidebar-link:nth-child(5) { animation-delay: .12s; }
+.sidebar-link:nth-child(6) { animation-delay: .15s; }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+
+/* Hover: lift cards, glow buttons */
+.stat-card, .glass-tile, .panel, .card, .shop-card { transition: transform .25s ease, box-shadow .25s ease; }
+.stat-card:hover, .glass-tile:hover, .shop-card:hover, .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(24,48,40,.10); }
+.btn-primary:hover, .auth-submit:hover { box-shadow: 0 8px 20px rgba(40,84,71,.28); }
+.sidebar-link:hover { transform: translateX(3px); }
+.chip:hover, .add:hover { transform: translateY(-1px); }
+
+/* Loading: shimmer instead of plain text */
+.loading-block, .table-skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, #ffffff 37%, var(--surface) 63%);
+  background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: var(--radius-md); color: transparent;
+}
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* Live dot pulse */
+.live-dot, .live-badge.live-live .live-dot { animation: livePulse 1.8s ease-out infinite; }
+
+/* Inputs: focus lift */
+input:focus, select:focus, textarea:focus { transform: translateY(-1px); transition: transform .2s ease, box-shadow .2s ease; }
+
+/* Respect users who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,5 @@
+# RetailMind AI forecasting engine
+# Install with: python -m pip install -r .\ml_engine\requirements.txt
+numpy>=1.26
+lightgbm>=4.5
+prophet>=1.1
