@@ -37,5 +37,64 @@ A retail management system for shops. The owner runs the business from a live da
 - **Backend:** Node.js, Express, Mongoose
 - **Database:** MongoDB
 - **Other:** Server-Sent Events for live updates, Multer for uploads, bcryptjs, jsonwebtoken
-
 ## Project structure
+
+retailmind-ai/
+├── backend/ Express API, models, controllers, scripts
+└── frontend/ React app (owner dashboard and customer shop)
+
+### Prerequisites
+- Node.js 18 or newer
+- MongoDB (local, or MongoDB Atlas)
+
+### 1. Backend
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+Edit `.env` and set:
+- `MONGO_URI`: your MongoDB connection string
+- `JWT_SECRET`: a random string of at least 32 characters
+- `CLIENT_ORIGIN`: the frontend address (default `http://localhost:5173`)
+- `GROQ_API_KEY` (optional): enables AI answers in the shop assistant
+
+Then install, load demo data, and start:
+
+```bash
+npm install
+npm run seed
+npm run dev
+```
+
+### 2. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+### Demo login
+
+After seeding:
+- Owner: `demo@retailmind.ai` / `demo12345`
+- Customer shop: create an account from the shop login page
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `MONGO_URI` | Yes | Database connection |
+| `JWT_SECRET` | Yes | Signs login tokens (32+ characters) |
+| `CLIENT_ORIGIN` | Yes | Allowed frontend address for CORS |
+| `GROQ_API_KEY` | No | AI answers for the shop assistant |
+| `GROQ_MODEL` | No | Groq model name |
+| `NODE_ENV` | No | Set to `production` to enforce the JWT check |
+
+## Status
+
+This is a working project built for learning and demonstration. It runs locally. Deployment, online payments, and email or WhatsApp notifications are not included yet.
